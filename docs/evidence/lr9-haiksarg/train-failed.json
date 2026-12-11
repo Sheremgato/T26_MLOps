@@ -1,0 +1,15 @@
+{
+  "git_commit": "bd9db10228f46421250c51c253c6810a55c60d9c",
+  "run_id": "2232fafb-3fe1-48f0-a1ee-df0e715d56d4",
+  "run_name": "artificial-cassowary",
+  "state": "Failed",
+  "first_failed_task": "train-a62",
+  "exception": "FileExistsError",
+  "errno": 17,
+  "reason": "Родительский путь для model.joblib — обычный файл blocked",
+  "retry_count": 0,
+  "completed": ["validate", "preprocess"],
+  "evaluate_started": false,
+  "summary_exists": false,
+  "model_exists": false
+}

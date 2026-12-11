@@ -295,3 +295,8 @@ python -m pytest -q tests/api
 - [Карточка данных](docs/data-card.md)
 - [Тесты](docs/testing.md), [контейнер](docs/container.md) [контракт API](docs/api.md) и [CI](docs/ci.md)
 - [Лабораторные работы: роли и выполненная работа](docs/labs/README.md)
+
+## Оркестрация обучения (ЛР9)
+
+Prefect flow выполняет четыре стадии, пишет отчёты и связывает запуск с данными, моделью и метриками.
+[Команды, параметры и сценарии отказа](docs/orchestration.md).

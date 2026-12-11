@@ -111,3 +111,12 @@ GitHub Actions как обязательный quality gate. Работа соб
 | Шереметов Мурат ([@Sheremgato](https://github.com/Sheremgato)) | Reviewer CI/security contract | `tests/test_ci_contract.py` | [#77](https://github.com/haiksarg/T26_MLOps/issues/77) | `mourberg` |
 
 Review по кругу: @NGHtCONTROLA проверяет PR Андрея, @icy07 — PR Мурата и итоговый PR, @Sheremgato — PR Кирилла.
+
+# Роли команды №4 в ЛР9
+
+| Участник | Работа | Индивидуальный отказ | Куда направить PR |
+|---|---|---|---|
+| Айк Саргсян | Train, параметры, flow и CI smoke | Путь bundle недоступен | `main` |
+| Андрей Ильин | Подготовка данных, retry и повторяемость | Временный сбой preprocess | `adreyil` |
+| Мурат | Evaluate, порог MAE и отрицательный отчёт | MAE выше порога 0 | `mourberg` |
+| Кирилл Комлев | Validate, отчёт и тест остановки flow | Удалён обязательный столбец | `komlev` |

@@ -34,7 +34,7 @@ jobs:
       - name: Install project
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e ".[dev,data,tracking]"
+          python -m pip install -e ".[dev,data,tracking,orchestration]"
       - name: Lint
         run: python -m ruff check .
       - name: Check formatting
@@ -49,6 +49,11 @@ jobs:
           python scripts/export_openapi.py --check reports/openapi/lr7-openapi.json
       - name: Smoke training
         run: python -m housing_price.train --params params.smoke.yaml --validation-report reports/validation/ci.json
+      - name: Prefect flow smoke
+        env:
+          PREFECT_SERVER_ANALYTICS_ENABLED: "false"
+        run: |
+          python -m housing_price.orchestration --data data/housing_sample.csv --contract data/contract.json --run-dir reports/prefect/ci-${{ github.run_id }}-${{ github.run_attempt }}
       # Один artifact с диагностикой quality: последний step, сохраняется и после падения.
       - name: Upload diagnostic reports
         uses: actions/upload-artifact@v7
@@ -61,6 +66,7 @@ jobs:
             reports/validation/ci.json
             reports/tests/ci.xml
             reports/openapi/ci-openapi.json
+            reports/prefect/**/*.json
 
   # Пайплайн DVC с нуля: скачать полный набор по ссылке из data/raw/housing.csv.dvc,
   # убедиться, что контрольная сумма не изменилась, выполнить dvc repro.

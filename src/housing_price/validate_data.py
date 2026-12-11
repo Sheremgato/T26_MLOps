@@ -266,6 +266,27 @@ def validate(
     return checks
 
 
+def validation_report(
+    data_path: Path,
+    raw: bytes,
+    header: list[str],
+    rows: list[dict[str, str | None]],
+    contract: dict[str, Any],
+) -> dict[str, Any]:
+    checks = validate(header, rows, contract)
+    passed = all(check["passed"] for check in checks)
+    return {
+        "contract_version": contract["contract_version"],
+        "dataset": contract["dataset"],
+        "data_file": data_path.as_posix(),
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        "rows": len(rows),
+        "columns": header,
+        "passed": passed,
+        "checks": checks,
+    }
+
+
 def _write_report(path: Path, report: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     # newline="\n": на Windows write_text иначе пишет CRLF, и MD5 отчета в dvc.lock другой.
@@ -298,18 +319,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"файл данных {args.data} не удалось разобрать как CSV: {exc}", file=sys.stderr)
         return EXIT_USAGE_ERROR
 
-    checks = validate(header, rows, contract)
-    passed = all(check["passed"] for check in checks)
-    report = {
-        "contract_version": contract["contract_version"],
-        "dataset": contract["dataset"],
-        "data_file": args.data.as_posix(),
-        "sha256": hashlib.sha256(raw).hexdigest(),
-        "rows": len(rows),
-        "columns": header,
-        "passed": passed,
-        "checks": checks,
-    }
+    report = validation_report(args.data, raw, header, rows, contract)
+    passed = report["passed"]
+    checks = report["checks"]
     try:
         _write_report(args.report, report)
     except OSError as exc:

@@ -1,0 +1,58 @@
+{
+  "train_rows": 32,
+  "test_rows": 8,
+  "data_sha256": "e11e3d0baa7263ed5e5407f5f3ad5c398b07c49d739bc816953fa958bee146f0",
+  "prepared_sha256": "5dfc5f190ad7d0ab97854c81a2a63687edd5e7e94304a4b8b6b61e56b7b78007",
+  "contract_version": "1.0.0",
+  "model": "reports\\prefect\\lr9-adreyil-success-01\\model.joblib",
+  "model_sha256": "c42b45cc9e2d4488b5a06f7c4e92456449edf5d58b33da454e5d2a550c28bdc1",
+  "parameters": {
+    "data": {
+      "raw": "data/housing_sample.csv",
+      "contract": "data/contract.json",
+      "split_dir": "data/split",
+      "processed_dir": "data/processed"
+    },
+    "split": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "stratify_column": "median_income",
+      "stratify_bins": [
+        "0.0",
+        "3.0",
+        "4.5",
+        "inf"
+      ]
+    },
+    "preprocess": {
+      "numeric_impute_strategy": "median",
+      "scale_numeric": true
+    },
+    "train": {
+      "model": "random_forest",
+      "seed": 42,
+      "rf_n_estimators": 10,
+      "rf_max_depth": 12
+    }
+  },
+  "metrics": {
+    "mae": 53722.5,
+    "rmse": 70254.4854439914,
+    "baseline_mae": 75887.5,
+    "mae_skill": 0.29207708779443253
+  },
+  "maximum_mae": 100000.0,
+  "passed": true,
+  "git_commit": "4b8d5ef36ea39ec5ae58589c57b9e654f08b0a5e",
+  "git_dirty": "false",
+  "run_id": "dd89b43f-543b-42f0-aa65-9e9127d88309",
+  "run_name": "cunning-mandrill",
+  "stages": [
+    "validate",
+    "preprocess",
+    "train",
+    "evaluate"
+  ],
+  "data": "data\\housing_sample.csv",
+  "contract": "data\\contract.json"
+}

@@ -33,6 +33,10 @@ tracking = [
     "skops==0.16.0",
 ]
 
+orchestration = [
+    "prefect>=3.8,<4",
+]
+
 [project.scripts]
 housing-price = "housing_price.__main__:main"
 

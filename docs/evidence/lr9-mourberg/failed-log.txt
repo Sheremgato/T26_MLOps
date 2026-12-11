@@ -1,0 +1,18 @@
+Команда (Python активного окружения):
+python -m housing_price.orchestration --data data/housing_sample.csv --contract data/contract.json --run-dir reports/prefect/lr9-mourberg-gate-01 --maximum-mae 0
+
+Зафиксированный код выхода процесса: 1
+Commit кода: 1553bdbaac239e625ce9cbac70c824aa6a49ffc1
+
+Выдержка исходного лога в исходном порядке:
+03:05:39.734 | INFO    | Flow run 'marvellous-worm' - Beginning flow run 'marvellous-worm' for flow 'housing-price-training'
+03:05:39.738 | INFO    | Flow run 'marvellous-worm' - Run ID: b2d2e886-cd4e-45cd-9cbf-20975c0592dd, каталог: reports/prefect/lr9-mourberg-gate-01
+03:05:39.770 | INFO    | Task run 'validate-a7c' - Finished in state Completed()
+03:05:39.805 | INFO    | Task run 'preprocess-964' - Finished in state Completed()
+03:05:39.876 | INFO    | Task run 'train-177' - Finished in state Completed()
+03:05:39.904 | ERROR   | Task run 'evaluate-ce0' - Task run failed with exception: ValueError('MAE 53722.50 выше порога 0.0. Отчёт: reports/prefect/lr9-mourberg-gate-01/04-evaluation.json')
+03:05:39.908 | ERROR   | Task run 'evaluate-ce0' - Finished in state Failed('Task run encountered an exception ValueError: MAE 53722.50 выше порога 0.0. Отчёт: reports/prefect/lr9-mourberg-gate-01/04-evaluation.json')
+03:05:39.927 | INFO    | Flow run 'marvellous-worm' - Finished in state Failed('Flow run encountered an exception: ValueError: MAE 53722.50 выше порога 0.0. Отчёт: reports/prefect/lr9-mourberg-gate-01/04-evaluation.json')
+
+Проверка полного лога: evaluate завершился Failed один раз; событий Retry/Retrying/AwaitingRetry для evaluate — 0.
+run-summary.json отсутствует.
