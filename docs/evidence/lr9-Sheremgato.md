@@ -1,27 +1,30 @@
 # Индивидуальная карточка ЛР9 — Шереметов Мурат
 
 - **Студент, группа, команда, GitHub:** Шереметов Мурат Олегович, Т26УПМО-Т.МО41, команда №4, @Sheremgato.
-- **ЛР9, версия и PR:** код и тесты `1553bdbaac239e625ce9cbac70c824aa6a49ffc1`, исходная база `bd9db10228f46421250c51c253c6810a55c60d9c`. Ветка `lr9-mourberg` направляется в `haiksarg:mourberg`; ссылка на PR добавляется после согласования публикации.
+- **ЛР9, версия и PR:** текущая версия тестов `2d1567410226bbe48352b234515c7ce318e9f433`; собственные Prefect runs выполнены на `1553bdbaac239e625ce9cbac70c824aa6a49ffc1`, производственный код стадий сохранён. Исходная база `bd9db10` и направление ветки `lr9-mourberg` → `haiksarg:mourberg`. Работа, доказательства и карточка находятся в [PR #90](https://github.com/haiksarg/T26_MLOps/pull/90).
 - **Роль и отличие от ЛР8:** evaluate и quality gate по MAE. В ЛР8 проверял настройки CI; в ЛР9 проверяю test-метрики, порог качества, целостность bundle и фактический отказ task в Prefect.
 - **Issue и критерий:** [#88](https://github.com/haiksarg/T26_MLOps/issues/88). MAE, RMSE и baseline считаются на test; постоянный baseline — медиана цели train. Равенство MAE порогу допускается. При превышении порога сначала сохраняется `04-evaluation.json` с `passed=false`, затем evaluate/flow завершаются Failed, итоговый summary отсутствует.
-- **Личный артефакт:** [tests/orchestration/test_evaluate.py](../../tests/orchestration/test_evaluate.py), пять новых тестов. Реализация `evaluate_stage` в общей базе уже соответствует этим правилам и сохранена. Доказательства моих запусков находятся в [lr9-mourberg](lr9-mourberg/).
+- **Личный артефакт:** [tests/orchestration/test_evaluate.py](../../tests/orchestration/test_evaluate.py), шесть новых тестов. Реализация `evaluate_stage` в общей базе уже соответствует этим правилам и сохранена. Доказательства моих запусков находятся в [lr9-mourberg](lr9-mourberg/).
 
 ## Проверки
 
 - До изменений: **3 passed** в `tests/orchestration`.
-- После изменений: **8 passed** в `tests/orchestration`, **432 passed** в полном наборе; Ruff lint/format и `pip check` пройдены. В полном наборе осталось одно прежнее предупреждение MLflow/SQLAlchemy.
+- После изменений: **9** тестов `tests/orchestration` входят в полный прогон **433 passed**; Ruff lint/format и `pip check` пройдены. В полном наборе осталось одно прежнее предупреждение MLflow/SQLAlchemy.
 - Python **3.12.10**, Prefect **3.9.7**, macOS arm64. Окружение установлено через `pip install -e ".[dev,orchestration]"`.
-- GitHub Actions для новой ветки пока не запускался; результат CI добавляется после публикации PR.
+- **GitHub Actions:** [run 48878516830](https://github.com/haiksarg/T26_MLOps/actions/runs/48878516830) на текущем commit тестов `2d15674` завершился success: quality, pipeline и container прошли, включая Prefect flow smoke.
 
 | Проверяемое решение | Новый тест |
 |---|---|
 | Четыре test-метрики и baseline из медианы train; split восстанавливается по seed обучения | `test_evaluate_uses_test_metrics_and_train_median` |
 | Порог точно равен полному измеренному MAE | `test_evaluate_accepts_threshold_equal_to_measured_mae` |
 | Ближайший меньший float-порог отклоняется, отрицательный отчёт сохраняется | `test_evaluate_preserves_report_below_measured_mae` |
+| Подготовленный CSV изменён после preprocess, прежний SHA остался в отчёте | `test_evaluate_rejects_prepared_csv_changed_after_preprocess` |
 | Bundle изменён после train, SHA в training-report остался прежним | `test_evaluate_rejects_bundle_changed_after_train` |
 | SHA совпадает, но формат bundle не поддерживается | `test_evaluate_validates_bundle_format_even_with_matching_hash` |
 
 Ожидаемые MAE/RMSE в тесте вычисляются через `sklearn.metrics`. Для проверки источника seed используется train seed 7 при `split.random_state=42`; медианы train/test и ошибки модели на train/test различаются. При отказах целостности evaluation-report не создаётся.
+
+**Замечание к нашему PR:** [комментарий Андрея](https://github.com/haiksarg/T26_MLOps/pull/90#discussion_r4887953098) учтён тестом целостности prepared CSV. Лишняя пустая строка сохраняет корректность таблицы для pandas и меняет SHA. При отключённой проверке хеша новый тест падает с DID NOT RAISE, а прежние пять проходят. Мутация проверялась только в изолированной копии.
 
 ## Реальные Prefect runs
 
@@ -55,7 +58,7 @@
 
 ## Review и использование ИИ
 
-- Проверяю PR Кирилла по [issue #89](https://github.com/haiksarg/T26_MLOps/issues/89). На момент оформления его PR ЛР9 ещё отсутствует; ссылку на опубликованное review добавлю отдельным коммитом в эту же ветку, как разрешено в #88.
+- **Review Кирилла:** проверен [PR #92](https://github.com/haiksarg/T26_MLOps/pull/92), head `b1d03088825a6f4b068808cee8f18f7736fa49c1`. Локально **439 passed**, включая 15 тестов orchestration; Ruff lint/format без замечаний. Реальный успешный flow `0702a0fc-dba7-4ae6-9fb7-6c7cf0a30525` завершил четыре стадии. При удалённом longitude flow `e072e802-6422-433f-be95-71107f674cd9` завершился Failed на validate, exit 1; остался только `01-validation.json` с `passed=false`, `error.kind=contract_violation` и `required_columns`. Retry validate — 0; downstream и summary отсутствуют. Исходный образец не менялся. Review с решением Approve и неблокирующим комментарием к строке 150 подготовлено; ссылка добавляется после его публикации. Предложение к тесту: flow-тест проверяет отказ и отчёты, но не замечает включение retry; мутация `retries=1` в отдельной копии сохранила результат 1 passed.
 - ИИ использовался как вспомогательный инструмент при анализе и подготовке тестов. Результаты проверены pytest, Ruff и реальными запусками Prefect с сохранёнными JSON и логом.
 
 ## Команды выполненных сценариев
