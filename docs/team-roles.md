@@ -120,3 +120,12 @@ Review по кругу: @NGHtCONTROLA проверяет PR Андрея, @icy07
 | Андрей Ильин | Подготовка данных, retry и повторяемость | Временный сбой preprocess | `adreyil` |
 | Мурат | Evaluate, порог MAE и отрицательный отчёт | MAE выше порога 0 | `mourberg` |
 | Кирилл Комлев | Validate, отчёт и тест остановки flow | Удалён обязательный столбец | `komlev` |
+
+# Роли команды №4 в ЛР10
+
+| Участник | Работа | Индивидуальный сценарий | Ветка для PR |
+|---|---|---|---|
+| Айк Саргсян | Регистрация, signature, exact/alias, CI smoke | Изменён bundle после Prefect run | `main` |
+| Андрей Ильин | Gate, rejected report и сохранение champion | MAE выше порога 0 | `adreyil` |
+| Мурат | Promotion, rollback и smoke восстановленной версии | Несуществующая цель rollback | `mourberg` |
+| Кирилл Комлев | Version tags, manifest и проверка происхождения | Несовпадение reviewed version и candidate | `komlev` |

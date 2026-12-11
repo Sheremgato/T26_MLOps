@@ -54,6 +54,11 @@ jobs:
           PREFECT_SERVER_ANALYTICS_ENABLED: "false"
         run: |
           python -m housing_price.orchestration --data data/housing_sample.csv --contract data/contract.json --run-dir reports/prefect/ci-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: MLflow Registry smoke
+        env:
+          MLFLOW_DISABLE_AGENT_HINT: "1"
+        run: |
+          python scripts/registry_smoke.py --prefect-run reports/prefect/ci-${{ github.run_id }}-${{ github.run_attempt }} --output reports/registry/ci-registration.json
       # Один artifact с диагностикой quality: последний step, сохраняется и после падения.
       - name: Upload diagnostic reports
         uses: actions/upload-artifact@v7
@@ -67,6 +72,7 @@ jobs:
             reports/tests/ci.xml
             reports/openapi/ci-openapi.json
             reports/prefect/**/*.json
+            reports/registry/ci-*.json
 
   # Пайплайн DVC с нуля: скачать полный набор по ссылке из data/raw/housing.csv.dvc,
   # убедиться, что контрольная сумма не изменилась, выполнить dvc repro.
