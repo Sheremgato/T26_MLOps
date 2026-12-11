@@ -40,7 +40,7 @@ def main() -> None:
             }
             first = register(client, **options, output=output)
             repeat = register(client, **options, output=output.with_name("ci-repeat.json"))
-            assert first["model_version"] == repeat["model_version"]
+            assert first["model_version"] == repeat["model_version"] == "1"
             assert repeat["reused"] and first["signature_present"]
         finally:
             os.chdir(original_dir)

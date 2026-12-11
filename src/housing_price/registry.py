@@ -26,7 +26,7 @@ EXPERIMENT = "team-04-registry"
 
 def alias_version(client: MlflowClient, name: str, alias: str) -> str | None:
     try:
-        return client.get_model_version_by_alias(name, alias).version
+        return str(client.get_model_version_by_alias(name, alias).version)
     except MlflowException as exc:
         # MLflow 3.16 использует INVALID_PARAMETER_VALUE для отсутствующего alias.
         missing_alias = exc.error_code == "INVALID_PARAMETER_VALUE" and (
@@ -149,7 +149,7 @@ def register(
     }
     version = next(
         (
-            record.version
+            str(record.version)
             for record in client.search_model_versions(f"name = '{model_name}'")
             if all(
                 record.tags.get(key) == tags[key]
@@ -173,9 +173,10 @@ def register(
                 serialization_format="skops",
                 skops_trusted_types=SKOPS_TRUSTED_TYPES[bundle["train"]["model"]],
             )
-            version = client.create_model_version(
+            record = client.create_model_version(
                 model_name, info.model_uri, run_id=run.info.run_id, tags=tags
-            ).version
+            )
+            version = str(record.version)
     record = _checked_tags(client, model_name, version)
     exact_uri = f"models:/{model_name}/{version}"
     exact_prediction = smoke_uri(exact_uri)
@@ -201,7 +202,7 @@ def register(
         "previous_champion_version": champion,
         "champion_version": alias_version(client, model_name, "champion"),
         "reused": reused,
-        "tags": dict(record.tags),
+        "tags": {key: record.tags[key] for key in tags},
     }
     write_json(output, payload)
     return payload
