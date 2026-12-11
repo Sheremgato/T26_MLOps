@@ -1,0 +1,10 @@
+{
+  "metrics": {
+    "mae": 53722.5,
+    "rmse": 70254.4854439914,
+    "baseline_mae": 75887.5,
+    "mae_skill": 0.29207708779443253
+  },
+  "maximum_mae": 0.0,
+  "passed": false
+}
