@@ -112,6 +112,22 @@ def test_evaluate_preserves_report_below_measured_mae(trained, tmp_path):
     assert report["metrics"] == pytest.approx(metrics)
 
 
+def test_evaluate_rejects_prepared_csv_changed_after_preprocess(trained, tmp_path):
+    preprocessing, training = trained
+    preprocessing_report = read_report(preprocessing)
+    prepared_path = Path(preprocessing_report["prepared"])
+    # Новая пустая строка не меняет таблицу для pandas, но меняет SHA256 файла.
+    with prepared_path.open("ab") as prepared_file:
+        prepared_file.write(b"\n")
+    assert file_sha256(prepared_path) != preprocessing_report["prepared_sha256"]
+    run_dir = tmp_path / "changed-prepared"
+
+    with pytest.raises(ValueError, match="Подготовленный CSV изменился после preprocess"):
+        evaluate_stage(preprocessing, training, 1_000_000, run_dir)
+
+    assert not (run_dir / "04-evaluation.json").exists()
+
+
 def test_evaluate_rejects_bundle_changed_after_train(trained, tmp_path):
     preprocessing, training = trained
     training_report = read_report(training)
