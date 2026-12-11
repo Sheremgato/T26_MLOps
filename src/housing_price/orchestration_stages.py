@@ -1,5 +1,6 @@
 """Операции обучения без зависимости от Prefect."""
 
+import csv
 import hashlib
 import json
 import os
@@ -8,7 +9,7 @@ from contextlib import contextmanager
 from io import BytesIO
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from typing import Any
+from typing import Any, NoReturn
 
 import joblib
 import pandas as pd
@@ -20,7 +21,12 @@ from housing_price.models import make_estimator
 from housing_price.preprocess import build_preprocessor
 from housing_price.split_data import split
 from housing_price.train import build_bundle, file_sha256, load_bundle, load_validated_data
-from housing_price.validate_data import _read_table, load_contract, validation_report
+from housing_price.validate_data import (
+    ContractError,
+    _read_table,
+    load_contract,
+    validation_report,
+)
 
 
 @contextmanager
@@ -48,13 +54,52 @@ def write_json(path: Path, payload: dict[str, Any]) -> Path:
     return path
 
 
+def _input_error(kind: str, exc: Exception, **context: Any) -> dict[str, Any]:
+    """Структурированное описание контролируемой ошибки validate для 01-validation.json."""
+    return {"kind": kind, "type": type(exc).__name__, "message": str(exc), **context}
+
+
+def _fail_validation(
+    path: Path, data: Path, error: dict[str, Any], exc: Exception | None = None
+) -> NoReturn:
+    """Записать отчёт с ошибкой и остановить flow: downstream-стадии не запускаются."""
+    write_json(
+        path,
+        {"data_file": data.as_posix(), "passed": False, "error": error, "checks": []},
+    )
+    raise ValueError(f"validate: {error['kind']}: {error['message']}. Отчёт: {path}") from exc
+
+
 def validate_stage(data: Path, contract: Path, run_dir: Path) -> Path:
-    raw = data.read_bytes()
-    header, rows = _read_table(raw)
-    report = validation_report(data, raw, header, rows, load_contract(contract))
-    path = write_json(run_dir / "01-validation.json", report)
+    path = run_dir / "01-validation.json"
+    try:
+        contract_doc = load_contract(contract)
+    except ContractError as exc:
+        _fail_validation(path, data, _input_error("contract", exc, contract=str(contract)), exc)
+    try:
+        raw = data.read_bytes()
+    except OSError as exc:
+        _fail_validation(path, data, _input_error("read", exc), exc)
+    try:
+        header, rows = _read_table(raw)
+    except (UnicodeDecodeError, csv.Error) as exc:
+        context = {"sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
+        _fail_validation(path, data, _input_error("parse", exc, **context), exc)
+
+    report = validation_report(data, raw, header, rows, contract_doc)
     if not report["passed"]:
-        raise ValueError(f"Контракт данных нарушен. Отчёт: {path}")
+        failed = [check["name"] for check in report["checks"] if not check["passed"]]
+        report["error"] = {
+            "kind": "contract_violation",
+            "failed_checks": failed,
+            "message": f"нарушено правил: {len(failed)}",
+        }
+    write_json(path, report)
+    if not report["passed"]:
+        raise ValueError(
+            f"Контракт данных нарушен ({', '.join(report['error']['failed_checks'])}). "
+            f"Отчёт: {path}"
+        )
     return path
 
 

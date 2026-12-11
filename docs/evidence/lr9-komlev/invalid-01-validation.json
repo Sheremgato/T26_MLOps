@@ -1,0 +1,183 @@
+{
+  "contract_version": "1.0.0",
+  "dataset": "california-housing-training-sample",
+  "data_file": "reports/prefect/bad-komlev.csv",
+  "sha256": "9eff35dfd7ffeafb1b0556dfbbe9ef0565a91cca4b349cad871ef9339fbb6fae",
+  "rows": 40,
+  "columns": [
+    "latitude",
+    "housing_median_age",
+    "total_rooms",
+    "total_bedrooms",
+    "population",
+    "households",
+    "median_income",
+    "median_house_value",
+    "ocean_proximity"
+  ],
+  "passed": false,
+  "checks": [
+    {
+      "name": "required_columns",
+      "passed": false,
+      "details": "нет столбцов: longitude"
+    },
+    {
+      "name": "unexpected_columns",
+      "passed": true,
+      "details": "лишних столбцов нет"
+    },
+    {
+      "name": "row_shape",
+      "passed": true,
+      "details": "во всех строках 9 полей, как в заголовке"
+    },
+    {
+      "name": "minimum_rows",
+      "passed": true,
+      "details": "40 >= 20"
+    },
+    {
+      "name": "duplicate_rows",
+      "passed": true,
+      "details": "полных дубликатов нет"
+    },
+    {
+      "name": "not_null:latitude",
+      "passed": true,
+      "details": "пропусков нет"
+    },
+    {
+      "name": "type:latitude",
+      "passed": true,
+      "details": "все значения соответствуют типу number"
+    },
+    {
+      "name": "range:latitude",
+      "passed": true,
+      "details": "все значения в диапазоне [32.5; 42.0]"
+    },
+    {
+      "name": "not_null:housing_median_age",
+      "passed": true,
+      "details": "пропусков нет"
+    },
+    {
+      "name": "type:housing_median_age",
+      "passed": true,
+      "details": "все значения соответствуют типу integer"
+    },
+    {
+      "name": "range:housing_median_age",
+      "passed": true,
+      "details": "все значения в диапазоне [0; 52]"
+    },
+    {
+      "name": "not_null:total_rooms",
+      "passed": true,
+      "details": "пропусков нет"
+    },
+    {
+      "name": "type:total_rooms",
+      "passed": true,
+      "details": "все значения соответствуют типу integer"
+    },
+    {
+      "name": "range:total_rooms",
+      "passed": true,
+      "details": "все значения в диапазоне [1; +inf]"
+    },
+    {
+      "name": "type:total_bedrooms",
+      "passed": true,
+      "details": "все значения соответствуют типу integer"
+    },
+    {
+      "name": "range:total_bedrooms",
+      "passed": true,
+      "details": "все значения в диапазоне [0; +inf]"
+    },
+    {
+      "name": "not_null:population",
+      "passed": true,
+      "details": "пропусков нет"
+    },
+    {
+      "name": "type:population",
+      "passed": true,
+      "details": "все значения соответствуют типу integer"
+    },
+    {
+      "name": "range:population",
+      "passed": true,
+      "details": "все значения в диапазоне [1; +inf]"
+    },
+    {
+      "name": "not_null:households",
+      "passed": true,
+      "details": "пропусков нет"
+    },
+    {
+      "name": "type:households",
+      "passed": true,
+      "details": "все значения соответствуют типу integer"
+    },
+    {
+      "name": "range:households",
+      "passed": true,
+      "details": "все значения в диапазоне [1; +inf]"
+    },
+    {
+      "name": "not_null:median_income",
+      "passed": true,
+      "details": "пропусков нет"
+    },
+    {
+      "name": "type:median_income",
+      "passed": true,
+      "details": "все значения соответствуют типу number"
+    },
+    {
+      "name": "range:median_income",
+      "passed": true,
+      "details": "все значения в диапазоне [0; 15.0001]"
+    },
+    {
+      "name": "not_null:median_house_value",
+      "passed": true,
+      "details": "пропусков нет"
+    },
+    {
+      "name": "type:median_house_value",
+      "passed": true,
+      "details": "все значения соответствуют типу integer"
+    },
+    {
+      "name": "range:median_house_value",
+      "passed": true,
+      "details": "все значения в диапазоне [1; 500001]"
+    },
+    {
+      "name": "not_null:ocean_proximity",
+      "passed": true,
+      "details": "пропусков нет"
+    },
+    {
+      "name": "type:ocean_proximity",
+      "passed": true,
+      "details": "все значения соответствуют типу string"
+    },
+    {
+      "name": "allowed_values:ocean_proximity",
+      "passed": true,
+      "details": "все значения допустимы"
+    }
+  ],
+  "error": {
+    "kind": "contract_violation",
+    "failed_checks": [
+      "required_columns"
+    ],
+    "message": "нарушено правил: 1"
+  }
+}

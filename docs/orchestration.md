@@ -34,6 +34,11 @@ python -m housing_price.orchestration --data data/housing_sample.csv --contract 
   `--model` задаёт отдельный выходной путь. По умолчанию bundle в каталоге run.
 - `--simulate-transient-failure` один раз вызывает `OSError(EAGAIN)` на preprocess.
   Разрешены две повторные попытки, только для временных ошибок ввода.
+- `validate` при контролируемой ошибке сначала пишет `01-validation.json` с `passed=false`
+  и объектом `error`, затем падает: `kind` = `contract_violation` (список `failed_checks`,
+  например `required_columns`), `read` (файл не читается), `parse` (не UTF-8 или не CSV,
+  с SHA256 и размером входа) или `contract` (повреждён контракт). Retry у `validate` нет,
+  поэтому `preprocess`, `train` и `evaluate` не запускаются и их отчётов нет.
 - `--maximum-mae 0` воспроизводит детерминированный отказ на учебном наборе.
   Сначала создаётся отчёт с `passed=false`, затем падает task и весь flow.
 - У каждого запуска собственный каталог. JSON и CSV публикуются атомарно,

@@ -1,0 +1,6 @@
+# Выдержка лога: reports/prefect/lr9-komlev-invalid-01 (data: reports/prefect/bad-komlev.csv, без столбца longitude)
+20:10:09.658 | INFO    | Flow run 'academic-tapir' - Beginning flow run 'academic-tapir' for flow 'housing-price-training'
+20:10:09.663 | INFO    | Flow run 'academic-tapir' - Run ID: 9a25abe0-67b1-45d2-a9ee-753568611089, каталог: reports/prefect/lr9-komlev-invalid-01
+20:10:09.689 | ERROR   | Task run 'validate-83c' - Task run failed with exception: ValueError('Контракт данных нарушен (required_columns). Отчёт: reports/prefect/lr9-komlev-invalid-01/01-validation.json')
+20:10:09.693 | ERROR   | Task run 'validate-83c' - Finished in state Failed('Task run encountered an exception ValueError: Контракт данных нарушен (required_columns). Отчёт: reports/prefect/lr9-komlev-invalid-01/01-validation.json')
+20:10:09.714 | INFO    | Flow run 'academic-tapir' - Finished in state Failed('Flow run encountered an exception: ValueError: Контракт данных нарушен (required_columns). Отчёт: reports/prefect/lr9-komlev-invalid-01/01-validation.json')
