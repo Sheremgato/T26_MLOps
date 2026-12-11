@@ -1,0 +1,13 @@
+# Run ID 748d768d-a188-4187-b5d3-15ac29e3696e, abstract-macaque
+15:42:13.365 | INFO    | Flow run 'abstract-macaque' - Beginning flow run 'abstract-macaque' for flow 'housing-price-training'
+15:42:13.372 | INFO    | Flow run 'abstract-macaque' - Run ID: 748d768d-a188-4187-b5d3-15ac29e3696e, каталог: reports\prefect\lr9-adreyil-retry-01
+15:42:13.579 | INFO    | Task run 'validate-1f6' - Проверено строк: 40, SHA256: e11e3d0baa7263ed5e5407f5f3ad5c398b07c49d739bc816953fa958bee146f0
+15:42:13.581 | INFO    | Task run 'validate-1f6' - Finished in state Completed()
+15:42:13.585 | INFO    | Task run 'preprocess-4ee' - Task run failed with exception: BlockingIOError(11, 'Контролируемый временный сбой preprocess') - Retry 1/2 will start 1 second(s) from now
+15:42:14.610 | INFO    | Task run 'preprocess-4ee' - Подготовлено строк: 40, SHA256: 5dfc5f190ad7d0ab97854c81a2a63687edd5e7e94304a4b8b6b61e56b7b78007
+15:42:14.623 | INFO    | Task run 'preprocess-4ee' - Finished in state Completed()
+15:42:14.730 | INFO    | Task run 'train-77b' - Bundle модели: reports\prefect\lr9-adreyil-retry-01\model.joblib, SHA256: c42b45cc9e2d4488b5a06f7c4e92456449edf5d58b33da454e5d2a550c28bdc1
+15:42:14.741 | INFO    | Task run 'train-77b' - Finished in state Completed()
+15:42:14.776 | INFO    | Task run 'evaluate-a7b' - Метрики test: {'mae': 53722.5, 'rmse': 70254.4854439914, 'baseline_mae': 75887.5, 'mae_skill': 0.29207708779443253}
+15:42:14.778 | INFO    | Task run 'evaluate-a7b' - Finished in state Completed()
+15:42:14.918 | INFO    | Flow run 'abstract-macaque' - Finished in state Completed()
