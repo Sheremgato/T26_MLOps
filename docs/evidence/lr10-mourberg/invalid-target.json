@@ -1,0 +1,31 @@
+{
+  "model_name": "team-04-housing-price-regressor",
+  "target_version": "999999",
+  "exit_code": 1,
+  "error": "RESOURCE_DOES_NOT_EXIST: Model Version (name=team-04-housing-price-regressor, version=999999) not found",
+  "manifest_written": false,
+  "before": {
+    "champion": "2",
+    "candidate": "2",
+    "versions": [
+      "1",
+      "2"
+    ],
+    "mlflow_run_ids": [
+      "d8de4fd21afe4383a517195fa972b561",
+      "fdaa6c0fc08145e784494abf87742766"
+    ]
+  },
+  "after": {
+    "champion": "2",
+    "candidate": "2",
+    "versions": [
+      "1",
+      "2"
+    ],
+    "mlflow_run_ids": [
+      "d8de4fd21afe4383a517195fa972b561",
+      "fdaa6c0fc08145e784494abf87742766"
+    ]
+  }
+}

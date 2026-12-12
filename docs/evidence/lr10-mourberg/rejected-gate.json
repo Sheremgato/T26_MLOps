@@ -1,0 +1,13 @@
+{
+  "model_name": "team-04-housing-price-regressor",
+  "decision": {
+    "status": "rejected"
+  },
+  "quality_gate": {
+    "passed": false,
+    "maximum_mae": 0.0,
+    "reason": "MAE=54770.0 превышает порог Registry=0.0"
+  },
+  "previous_champion_version": "2",
+  "champion_version": "2"
+}

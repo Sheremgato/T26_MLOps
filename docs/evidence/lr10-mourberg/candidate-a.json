@@ -1,0 +1,35 @@
+{
+  "model_name": "team-04-housing-price-regressor",
+  "model_version": "1",
+  "mlflow_run_id": "fdaa6c0fc08145e784494abf87742766",
+  "prefect_run_id": "7a46d2c8-f195-473e-a524-b142ea2020b7",
+  "source_commit": "e02e79135451c974833c82b20a50c04702c17882",
+  "data_sha256": "5dfc5f190ad7d0ab97854c81a2a63687edd5e7e94304a4b8b6b61e56b7b78007",
+  "resolved_model_uri": "models:/team-04-housing-price-regressor/1",
+  "candidate_model_uri": "models:/team-04-housing-price-regressor@candidate",
+  "signature_present": true,
+  "smoke_prediction": [
+    333990.0
+  ],
+  "quality_gate": {
+    "passed": true,
+    "mae": 53722.5,
+    "maximum_mae": 100000
+  },
+  "previous_champion_version": null,
+  "champion_version": null,
+  "reused": false,
+  "tags": {
+    "validation_status": "passed",
+    "source_commit": "e02e79135451c974833c82b20a50c04702c17882",
+    "data_sha256": "5dfc5f190ad7d0ab97854c81a2a63687edd5e7e94304a4b8b6b61e56b7b78007",
+    "quality_report": "run-summary.json",
+    "owner_team": "team-04",
+    "release_status": "candidate",
+    "candidate_author": "Sheremgato",
+    "prefect_run_id": "7a46d2c8-f195-473e-a524-b142ea2020b7",
+    "model_sha256": "dff0be26ab7bce9759e7857689d51d80371291d7ba054a17212750f1c2069d8b",
+    "mae": "53722.5",
+    "maximum_mae": "100000"
+  }
+}
