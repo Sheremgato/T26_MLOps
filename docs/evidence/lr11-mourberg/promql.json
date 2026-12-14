@@ -1,0 +1,131 @@
+{
+  "observed_at": "2026-12-14T15:51:29.419+00:00",
+  "readyz": {
+    "status": "ready",
+    "model_version": "1"
+  },
+  "target_state": "up",
+  "queries": {
+    "availability_15m": {
+      "expr": "((sum by(job) (increase(http_requests_total{job=\"housing-price-api\",method=\"POST\",route=\"/predict\",status=~\"2..\"}[15m]))) or on(job) (0 * (sum by(job) (increase(http_requests_total{job=\"housing-price-api\",method=\"POST\",route=\"/predict\",status=~\"2..|5..\"}[15m]))))) / (sum by(job) (increase(http_requests_total{job=\"housing-price-api\",method=\"POST\",route=\"/predict\",status=~\"2..|5..\"}[15m]))) and on(job) (sum by(job) (increase(http_requests_total{job=\"housing-price-api\",method=\"POST\",route=\"/predict\",status=~\"2..|5..\"}[15m])) >= 50) and on(job) (min by (job) (up{job=\"housing-price-api\"}) == 1)",
+      "result": [
+        {
+          "metric": {
+            "job": "housing-price-api"
+          },
+          "value": [
+            1797263489.422,
+            "1"
+          ]
+        }
+      ]
+    },
+    "availability_population_15m": {
+      "expr": "sum by(job) (increase(http_requests_total{job=\"housing-price-api\",method=\"POST\",route=\"/predict\",status=~\"2..|5..\"}[15m]))",
+      "result": [
+        {
+          "metric": {
+            "job": "housing-price-api"
+          },
+          "value": [
+            1797263489.424,
+            "84.952"
+          ]
+        }
+      ]
+    },
+    "latency_good_fraction_15m": {
+      "expr": "sum by(job) (increase(http_request_duration_seconds_bucket{job=\"housing-price-api\",method=\"POST\",route=\"/predict\",le=\"0.5\"}[15m])) / sum by(job) (increase(http_request_duration_seconds_count{job=\"housing-price-api\",method=\"POST\",route=\"/predict\"}[15m])) and on(job) (sum by(job) (increase(http_request_duration_seconds_count{job=\"housing-price-api\",method=\"POST\",route=\"/predict\"}[15m])) >= 50) and on(job) (min by (job) (up{job=\"housing-price-api\"}) == 1)",
+      "result": [
+        {
+          "metric": {
+            "job": "housing-price-api"
+          },
+          "value": [
+            1797263489.425,
+            "1"
+          ]
+        }
+      ]
+    },
+    "requests_422_15m": {
+      "expr": "sum by(job) (increase(http_requests_total{job=\"housing-price-api\",method=\"POST\",route=\"/predict\",status=~\"422\"}[15m]))",
+      "result": [
+        {
+          "metric": {
+            "job": "housing-price-api"
+          },
+          "value": [
+            1797263489.427,
+            "11.5"
+          ]
+        }
+      ]
+    },
+    "p95_seconds_2m": {
+      "expr": "histogram_quantile(0.95, sum by (job, le) (rate(http_request_duration_seconds_bucket{job=\"housing-price-api\",method=\"POST\",route=\"/predict\"}[2m])))",
+      "result": [
+        {
+          "metric": {
+            "job": "housing-price-api"
+          },
+          "value": [
+            1797263489.427,
+            "0.024316964285714286"
+          ]
+        }
+      ]
+    },
+    "requests_2m": {
+      "expr": "sum by(job) (increase(http_request_duration_seconds_count{job=\"housing-price-api\",method=\"POST\",route=\"/predict\"}[2m]))",
+      "result": [
+        {
+          "metric": {
+            "job": "housing-price-api"
+          },
+          "value": [
+            1797263489.428,
+            "96.518"
+          ]
+        }
+      ]
+    },
+    "rule": {
+      "expr": "histogram_quantile(\n  0.95,\n  sum by (job, le) (\n    rate(http_request_duration_seconds_bucket{job=\"housing-price-api\",method=\"POST\",route=\"/predict\"}[2m])\n  )\n) > 0.5\nand on (job)\nsum by (job) (\n  increase(http_request_duration_seconds_count{job=\"housing-price-api\",method=\"POST\",route=\"/predict\"}[2m])\n) >= 20\nand on (job)\nmin by (job) (up{job=\"housing-price-api\"}) == 1\n",
+      "result": []
+    },
+    "up": {
+      "expr": "min by (job) (up{job=\"housing-price-api\"})",
+      "result": [
+        {
+          "metric": {
+            "job": "housing-price-api"
+          },
+          "value": [
+            1797263489.429,
+            "1"
+          ]
+        }
+      ]
+    },
+    "model_info": {
+      "expr": "model_info{job=\"housing-price-api\"}",
+      "result": [
+        {
+          "metric": {
+            "__name__": "model_info",
+            "instance": "127.0.0.1:18080",
+            "job": "housing-price-api",
+            "model_name": "team-04-housing-price-regressor",
+            "model_version": "1",
+            "source_commit": "e02e79135451c974833c82b20a50c04702c17882"
+          },
+          "value": [
+            1797263489.43,
+            "1"
+          ]
+        }
+      ]
+    }
+  }
+}

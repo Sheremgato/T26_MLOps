@@ -1,0 +1,211 @@
+{
+  "alert": "HousingPriceHighP95Latency",
+  "rule": "histogram_quantile(\n  0.95,\n  sum by (job, le) (\n    rate(http_request_duration_seconds_bucket{job=\"housing-price-api\",method=\"POST\",route=\"/predict\"}[2m])\n  )\n) > 0.5\nand on (job)\nsum by (job) (\n  increase(http_request_duration_seconds_count{job=\"housing-price-api\",method=\"POST\",route=\"/predict\"}[2m])\n) >= 20\nand on (job)\nmin by (job) (up{job=\"housing-price-api\"}) == 1\n",
+  "hold": "2m",
+  "slow_requests": 132,
+  "recovery_requests": 116,
+  "isolated_source_base": "9d7e4dbc5817bc840e25e58fbf0439047fb71113",
+  "phases": [
+    {
+      "stage": "baseline",
+      "at": "2026-12-14T15:51:29.419+00:00",
+      "state": "inactive",
+      "active_at": [],
+      "result": {
+        "p95_seconds_2m": [
+          {
+            "metric": {
+              "job": "housing-price-api"
+            },
+            "value": [
+              1797263489.416,
+              "0.0243173017274289"
+            ]
+          }
+        ],
+        "requests_2m": [
+          {
+            "metric": {
+              "job": "housing-price-api"
+            },
+            "value": [
+              1797263489.417,
+              "96.32"
+            ]
+          }
+        ],
+        "rule": [],
+        "up": [
+          {
+            "metric": {
+              "job": "housing-price-api"
+            },
+            "value": [
+              1797263489.419,
+              "1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "delay_enabled",
+      "at": "2026-12-14T15:51:29.433+00:00",
+      "seconds": 0.75
+    },
+    {
+      "stage": "pending",
+      "at": "2026-12-14T15:51:46.047+00:00",
+      "state": "pending",
+      "active_at": [
+        "2026-12-14T15:51:42.854471496Z"
+      ],
+      "result": {
+        "p95_seconds_2m": [
+          {
+            "metric": {
+              "job": "housing-price-api"
+            },
+            "value": [
+              1797263506.044,
+              "0.8110192135572842"
+            ]
+          }
+        ],
+        "requests_2m": [
+          {
+            "metric": {
+              "job": "housing-price-api"
+            },
+            "value": [
+              1797263506.045,
+              "115.71359999999999"
+            ]
+          }
+        ],
+        "rule": [
+          {
+            "metric": {
+              "job": "housing-price-api"
+            },
+            "value": [
+              1797263506.046,
+              "0.8110195122907178"
+            ]
+          }
+        ],
+        "up": [
+          {
+            "metric": {
+              "job": "housing-price-api"
+            },
+            "value": [
+              1797263506.047,
+              "1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "firing",
+      "at": "2026-12-14T15:53:48.528+00:00",
+      "state": "firing",
+      "active_at": [
+        "2026-12-14T15:51:42.854471496Z"
+      ],
+      "result": {
+        "p95_seconds_2m": [
+          {
+            "metric": {
+              "job": "housing-price-api"
+            },
+            "value": [
+              1797263628.525,
+              "0.975"
+            ]
+          }
+        ],
+        "requests_2m": [
+          {
+            "metric": {
+              "job": "housing-price-api"
+            },
+            "value": [
+              1797263628.526,
+              "113.7411085410181"
+            ]
+          }
+        ],
+        "rule": [
+          {
+            "metric": {
+              "job": "housing-price-api"
+            },
+            "value": [
+              1797263628.527,
+              "0.975"
+            ]
+          }
+        ],
+        "up": [
+          {
+            "metric": {
+              "job": "housing-price-api"
+            },
+            "value": [
+              1797263628.528,
+              "1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "delay_removed",
+      "at": "2026-12-14T15:53:48.531+00:00"
+    },
+    {
+      "stage": "resolved",
+      "at": "2026-12-14T15:55:49.840+00:00",
+      "state": "inactive",
+      "active_at": [],
+      "result": {
+        "p95_seconds_2m": [
+          {
+            "metric": {
+              "job": "housing-price-api"
+            },
+            "value": [
+              1797263749.838,
+              "0.0486375"
+            ]
+          }
+        ],
+        "requests_2m": [
+          {
+            "metric": {
+              "job": "housing-price-api"
+            },
+            "value": [
+              1797263749.839,
+              "113.74209761993792"
+            ]
+          }
+        ],
+        "rule": [],
+        "up": [
+          {
+            "metric": {
+              "job": "housing-price-api"
+            },
+            "value": [
+              1797263749.84,
+              "1"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "event": "http_request",
+  "request_id": "lr11-mourberg-0001",
+  "method": "POST",
+  "route": "/predict",
+  "status": 200,
+  "duration_ms": 23.247,
+  "model_name": "team-04-housing-price-regressor",
+  "model_version": "1",
+  "source_commit": "e02e79135451c974833c82b20a50c04702c17882"
+}

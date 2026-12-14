@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-14T15:51:24.436+00:00",
+  "expected": {
+    "200": 80,
+    "422": 10
+  },
+  "requests": 90,
+  "invalid_every": 9,
+  "student_id": "mourberg"
+}

@@ -1,0 +1,23 @@
+{
+  "student_id": "mourberg",
+  "requests": 90,
+  "invalid_every": 9,
+  "expected_statuses": {
+    "200": 80,
+    "422": 10
+  },
+  "statuses": {
+    "200": 80,
+    "422": 10
+  },
+  "example_request": {
+    "request_id": "lr11-mourberg-0001",
+    "model_version": "1"
+  },
+  "latency_ms": {
+    "mean": 17.850268011938574,
+    "p50": 19.66466649901122,
+    "p95": 23.142749996623024,
+    "max": 28.240540996193886
+  }
+}
