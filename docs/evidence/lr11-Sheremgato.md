@@ -1,6 +1,6 @@
 # Индивидуальная карточка ЛР11 — Шереметов Мурат
 
-Шереметов Мурат Олегович, Т26УПМО-Т.МО41, команда №4, @Sheremgato. В ЛР10 проверял выпуск и откат модели. В ЛР11 описал SLI/SLO сервиса и проверил оповещение о задержке предсказаний. Ветка `lr11-mourberg`, коммит правила `6a9b12bd11dff34b7f54e77fa6c058904f7b9f3e`, плановый командный тег `lr11-v1`. Персональный PR направляется в `haiksarg:mourberg`. [Задание #104](https://github.com/haiksarg/T26_MLOps/issues/104)
+Шереметов Мурат Олегович, Т26УПМО-Т.МО41, команда №4, @Sheremgato. В ЛР10 проверял выпуск и откат модели. В ЛР11 описал SLI/SLO сервиса и проверил оповещение о задержке предсказаний. Ветка `lr11-mourberg`, коммит правила `6a9b12bd11dff34b7f54e77fa6c058904f7b9f3e`, плановый командный тег `lr11-v1`. Персональный [PR #108](https://github.com/haiksarg/T26_MLOps/pull/108) открыт в `haiksarg:mourberg`. [Задание #104](https://github.com/haiksarg/T26_MLOps/issues/104)
 
 - [Определения SLI/SLO и PromQL](../observability/sli-slo.md), [правило p95](../../monitoring/prometheus/alert-latency.yml), [тест Promtool](../../monitoring/prometheus/latency-alerts.test.yml) и [runbook](../runbooks/housing-price-latency.md).
 - Доступность на окне 15m — доля 2xx среди 2xx и 5xx ≥ 99%. Задержка — ≥ 95% ответов не медленнее 500 мс. Для каждого расчёта минимум 50 ответов соответствующей выборки.
@@ -37,6 +37,6 @@ python scripts/observability_load.py --base-url http://127.0.0.1:18080   --reque
 
 **570** тестов pytest прошли. Ruff lint/format, `pip check`, Compose config и штатный и отдельный наборы Promtool прошли. Отдельный тест проверяет pending, firing, восстановление, отсутствие сигнала без достаточного трафика и при target DOWN.
 
-Назначенное ревью [PR Кирилла #107](https://github.com/haiksarg/T26_MLOps/pull/107) подготовлено по проверкам API, Compose, Promtool и запросов dashboard. Ссылка на опубликованное ревью появится после отправки.
+[Ревью PR Кирилла #107 — Approve](https://github.com/haiksarg/T26_MLOps/pull/107#pullrequestreview-6334233442). На коммите `96fd99b` локально прошли 142 теста API, CI и observability, Ruff, Compose config и Promtool. В реальном Prometheus запрос панели 5xx при здоровом трафике вернул пустой результат. [Комментарий к строке 112](https://github.com/haiksarg/T26_MLOps/pull/107#discussion_r4915895176).
 
 **Использование ИИ.** Codex помог подготовить правило, тесты, документацию и провести локальные проверки по фактическим данным API и Prometheus.
