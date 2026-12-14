@@ -1,0 +1,78 @@
+rule_files:
+  - alert-latency.yml
+evaluation_interval: 5s
+tests:
+  - interval: 5s
+    input_series:
+      - series: 'up{job="housing-price-api",instance="app:8080"}'
+        values: '1x90'
+      - series: 'http_request_duration_seconds_bucket{job="housing-price-api",instance="app:8080",method="POST",route="/predict",le="0.5"}'
+        values: '0x48 5+5x42'
+      - series: 'http_request_duration_seconds_bucket{job="housing-price-api",instance="app:8080",method="POST",route="/predict",le="1.0"}'
+        values: '0+5x90'
+      - series: 'http_request_duration_seconds_bucket{job="housing-price-api",instance="app:8080",method="POST",route="/predict",le="+Inf"}'
+        values: '0+5x90'
+      - series: 'http_request_duration_seconds_count{job="housing-price-api",instance="app:8080",method="POST",route="/predict"}'
+        values: '0+5x90'
+    promql_expr_test:
+      - expr: ALERTS{alertname="HousingPriceHighP95Latency",alertstate="pending"}
+        eval_time: 1m
+        exp_samples:
+          - labels: 'ALERTS{alertname="HousingPriceHighP95Latency",alertstate="pending",job="housing-price-api",severity="warning",team="team-04"}'
+            value: 1
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: HousingPriceHighP95Latency
+        exp_alerts: []
+      - eval_time: 3m
+        alertname: HousingPriceHighP95Latency
+        exp_alerts:
+          - exp_labels:
+              job: housing-price-api
+              severity: warning
+              team: team-04
+            exp_annotations:
+              summary: p95 POST /predict выше 500 мс
+              runbook: docs/runbooks/housing-price-latency.md#housingpricehighp95latency
+      - eval_time: 6m30s
+        alertname: HousingPriceHighP95Latency
+        exp_alerts: []
+  - interval: 5s
+    input_series:
+      - series: 'up{job="housing-price-api",instance="app:8080"}'
+        values: '1x14 0x40'
+      - series: 'http_request_duration_seconds_bucket{job="housing-price-api",method="POST",route="/predict",le="0.5"}'
+        values: '0x55'
+      - series: 'http_request_duration_seconds_bucket{job="housing-price-api",method="POST",route="/predict",le="1.0"}'
+        values: '0x14 1+5x40'
+      - series: 'http_request_duration_seconds_bucket{job="housing-price-api",method="POST",route="/predict",le="+Inf"}'
+        values: '0x14 1+5x40'
+      - series: 'http_request_duration_seconds_count{job="housing-price-api",method="POST",route="/predict"}'
+        values: '0x14 1+5x40'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: HousingPriceHighP95Latency
+        exp_alerts: []
+      - eval_time: 4m
+        alertname: HousingPriceHighP95Latency
+        exp_alerts: []
+  - interval: 5s
+    input_series:
+      - series: 'up{job="housing-price-api",instance="app:8080"}'
+        values: '1x72'
+      - series: 'http_request_duration_seconds_bucket{job="housing-price-api",method="POST",route="/predict",le="0.5"}'
+        values: '0x72'
+      - series: 'http_request_duration_seconds_bucket{job="housing-price-api",method="POST",route="/predict",le="1.0"}'
+        values: '0+1x10 10x62'
+      - series: 'http_request_duration_seconds_bucket{job="housing-price-api",method="POST",route="/predict",le="+Inf"}'
+        values: '0+1x10 10x62'
+      - series: 'http_request_duration_seconds_count{job="housing-price-api",method="POST",route="/predict"}'
+        values: '0+1x10 10x62'
+    promql_expr_test:
+      - expr: 'ALERTS{alertname="HousingPriceHighP95Latency"}'
+        eval_time: 1m
+        exp_samples: []
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: HousingPriceHighP95Latency
+        exp_alerts: []

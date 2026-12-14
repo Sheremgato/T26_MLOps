@@ -65,6 +65,7 @@ jobs:
         run: |
           docker compose -f compose.yaml -f compose.observability.yaml config --quiet
           docker run --rm --entrypoint /bin/promtool -v "$PWD/monitoring/prometheus:/etc/prometheus:ro" prom/prometheus:v3.15.0 check config /etc/prometheus/prometheus.yml
+          docker run --rm --entrypoint /bin/promtool -v "$PWD/monitoring/prometheus:/etc/prometheus:ro" prom/prometheus:v3.15.0 test rules /etc/prometheus/latency-alerts.test.yml
           docker run --rm --entrypoint /bin/promtool -v "$PWD/monitoring/prometheus:/etc/prometheus:ro" prom/prometheus:v3.15.0 test rules /etc/prometheus/alerts.test.yml
           ! git ls-files --error-unmatch .env >/dev/null 2>&1
       # Один artifact с диагностикой quality: последний step, сохраняется и после падения.

@@ -1,0 +1,24 @@
+groups:
+  - name: housing-price-latency
+    rules:
+      - alert: HousingPriceHighP95Latency
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (job, le) (
+              rate(http_request_duration_seconds_bucket{job="housing-price-api",method="POST",route="/predict"}[2m])
+            )
+          ) > 0.5
+          and on (job)
+          sum by (job) (
+            increase(http_request_duration_seconds_count{job="housing-price-api",method="POST",route="/predict"}[2m])
+          ) >= 20
+          and on (job)
+          min by (job) (up{job="housing-price-api"}) == 1
+        for: 2m
+        labels:
+          severity: warning
+          team: team-04
+        annotations:
+          summary: p95 POST /predict выше 500 мс
+          runbook: docs/runbooks/housing-price-latency.md#housingpricehighp95latency
